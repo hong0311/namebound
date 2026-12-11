@@ -1,0 +1,1 @@
+var e=`強さ`,t=`名前補正：全能力+{pct}%`,n=`名前補正：全能力-{pct}%`,r=`名前補正：なし`,i=`点線＝標準的なLv{level}（装備なし）`,a={rankTitle:e,nameUp:t,nameDown:n,nameEven:r,vsTypical:i,"stat.hp":`HP`,"stat.atk":`攻`,"stat.def":`防`,"stat.spd":`速`,"stat.crit":`会心`,"stat.loot":`運`};export{a as default,n as nameDown,r as nameEven,t as nameUp,e as rankTitle,i as vsTypical};

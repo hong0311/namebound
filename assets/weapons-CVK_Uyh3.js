@@ -1,0 +1,1 @@
+var e={name:`剣`},t={name:`大剣`},n={name:`斧`},r={name:`槍`},i={name:`短剣`},a={name:`弓`},o={name:`杖`},s={name:`ワンド`},c={name:`メイス`},l={name:`魔導書`},u={sword:e,greatsword:t,axe:n,spear:r,dagger:i,bow:a,staff:o,wand:s,mace:c,tome:l};export{n as axe,a as bow,i as dagger,u as default,t as greatsword,c as mace,r as spear,o as staff,e as sword,l as tome,s as wand};

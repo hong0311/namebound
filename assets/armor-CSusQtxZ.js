@@ -1,0 +1,1 @@
+var e={name:`軽装鎧`,desc:`布と革。身のこなしが軽い。`},t={name:`中装鎧`,desc:`うろこ鎧と詰め物。バランス型。`},n={name:`重装鎧`,desc:`板金と鎖かたびら。遅いけど頑丈。`},r={light:e,medium:t,heavy:n};export{r as default,n as heavy,e as light,t as medium};

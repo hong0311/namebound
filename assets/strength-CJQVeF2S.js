@@ -1,0 +1,1 @@
+var e=`Strength`,t=`Name: +{pct}% all stats`,n=`Name: -{pct}% all stats`,r=`Name: no stat change`,i=`Dashed = typical Lv{level} (no gear)`,a={rankTitle:e,nameUp:t,nameDown:n,nameEven:r,vsTypical:i,"stat.hp":`HP`,"stat.atk":`ATK`,"stat.def":`DEF`,"stat.spd":`SPD`,"stat.crit":`CRIT`,"stat.loot":`LOOT`};export{a,e as i,r as n,i as o,t as r,n as t};

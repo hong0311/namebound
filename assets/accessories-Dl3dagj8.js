@@ -1,0 +1,1 @@
+var e={name:`Ring`,desc:`A sharp little band. Hits harder.`},t={name:`Charm`,desc:`Lucky trinket. Faster, richer.`},n={name:`Amulet`,desc:`Warding pendant. Tougher hide.`},r={ring:e,charm:t,amulet:n};export{n as amulet,t as charm,r as default,e as ring};

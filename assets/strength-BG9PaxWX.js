@@ -1,0 +1,1 @@
+var e=`實力`,t=`名字加持：全能力+{pct}%`,n=`名字拖累：全能力-{pct}%`,r=`名字：能力沒有增減`,i=`虛線＝一般的Lv{level}（不含裝備）`,a={rankTitle:e,nameUp:t,nameDown:n,nameEven:r,vsTypical:i,"stat.hp":`HP`,"stat.atk":`攻擊`,"stat.def":`防禦`,"stat.spd":`速度`,"stat.crit":`爆擊`,"stat.loot":`掉寶`};export{a as default,n as nameDown,r as nameEven,t as nameUp,e as rankTitle,i as vsTypical};

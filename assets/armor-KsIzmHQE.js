@@ -1,0 +1,1 @@
+var e={name:`轻甲`,desc:`布衣皮甲，身轻如燕。`},t={name:`中甲`,desc:`鳞甲加衬垫，攻守兼顾。`},n={name:`重甲`,desc:`板甲加锁子甲，慢是慢，但稳当。`},r={light:e,medium:t,heavy:n};export{r as default,n as heavy,e as light,t as medium};

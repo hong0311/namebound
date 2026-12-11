@@ -1,0 +1,1 @@
+var e=`实力`,t=`名字加成：全属性+{pct}%`,n=`名字拖后腿：全属性-{pct}%`,r=`名字：属性不变`,i=`虚线＝同级Lv{level}平均（不算装备）`,a={rankTitle:e,nameUp:t,nameDown:n,nameEven:r,vsTypical:i,"stat.hp":`HP`,"stat.atk":`攻`,"stat.def":`防`,"stat.spd":`速`,"stat.crit":`暴击`,"stat.loot":`掉落`};export{a as default,n as nameDown,r as nameEven,t as nameUp,e as rankTitle,i as vsTypical};

@@ -1,0 +1,1 @@
+var e=`NOTHING HERE YET`,t={nothingHere:e};export{t as n,e as t};

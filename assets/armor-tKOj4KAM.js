@@ -1,0 +1,1 @@
+var e={name:`Light Armor`,desc:`Cloth and leather. Quick on your feet.`},t={name:`Medium Armor`,desc:`Scale and padding. A fair balance.`},n={name:`Heavy Armor`,desc:`Plate and mail. Slow but solid.`},r={light:e,medium:t,heavy:n};export{r as default,n as heavy,e as light,t as medium};

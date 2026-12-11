@@ -1,0 +1,1 @@
+var e=`這裡還什麼都沒有`,t={nothingHere:e};export{t as default,e as nothingHere};

@@ -1,0 +1,1 @@
+var e={name:`指輪`,desc:`ちょっと尖った指輪。攻撃が上がる。`},t={name:`お守り`,desc:`幸運のお守り。素早さと稼ぎがアップ。`},n={name:`護符`,desc:`魔除けのペンダント。打たれ強くなる。`},r={ring:e,charm:t,amulet:n};export{n as amulet,t as charm,r as default,e as ring};

@@ -1,0 +1,1 @@
+var e={name:`戒指`,desc:`锋利的小指环，出手更狠。`},t={name:`幸运符`,desc:`转运小挂件，手脚更快，财运更旺。`},n={name:`护身符`,desc:`辟邪吊坠，戴上更抗揍。`},r={ring:e,charm:t,amulet:n};export{n as amulet,t as charm,r as default,e as ring};
