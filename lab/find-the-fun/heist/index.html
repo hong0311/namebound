@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Namebound: The Heist</title>
+<link rel="icon" href="data:,">
+<style>
+/* Font: Fusion Pixel 12px (SIL Open Font License), the game's own pixel font from game/public/fonts,
+   subset to Latin and embedded below so the page makes no requests. */
+@font-face { font-family: 'NBPixel'; src: url(data:font/woff2;base64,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) format('woff2'); font-display: block; }
+
+:root {
+  --night: #1b1424; --panel: #2a1f3d; --panel2: #3d2d58; --plum: #3e2a4f;
+  --gold: #f4b41b; --goldd: #c48a2c; --cream: #fff3c4; --soft: #e2d6f2; --dim: #b4a5cc;
+  --acc: #3f3f74; --green: #99e550; --pink: #d77bba; --cyan: #5fcde4; --red: #e43b44;
+  --missing: #e43b44; --weak: #ff8a3d; --half: #c8e04a;
+}
+* { box-sizing: border-box; }
+html { background: #0b0710; }
+body { margin: 0; font-family: 'NBPixel', 'Cascadia Mono', Consolas, monospace; color: var(--cream);
+  font-size: 24px; line-height: 36px; -webkit-font-smoothing: none; }
+canvas { image-rendering: pixelated; image-rendering: crisp-edges; display: block; }
+h1, h2, h3, p, ul, figure { margin: 0; }
+b, strong { font-weight: normal; color: var(--gold); }
+a { color: var(--cyan); }
+#sky { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; }
+
+.wrap { max-width: 1180px; margin: 0 auto; padding: 72px 36px 96px; }
+@media (min-width: 1700px) { .wrap { max-width: 1680px; padding-left: 60px; padding-right: 60px; } }
+
+.pt { display: inline-block; vertical-align: middle; font-style: normal; }
+.pt canvas { display: block; }
+.ts3 { text-shadow: 3px 3px 0 #0b0710; }
+
+/* pixel frames: coloured border with notched corners, like the game's panels */
+.frame {
+  background: var(--panel); border: 6px solid var(--b, var(--gold));
+  box-shadow: inset 0 0 0 6px #160f1f, inset 0 12px 0 6px rgba(255, 255, 255, .03);
+  clip-path: polygon(6px 0, calc(100% - 6px) 0, calc(100% - 6px) 6px, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 6px calc(100% - 6px), 0 calc(100% - 6px), 0 6px, 6px 6px);
+}
+.sh { filter: drop-shadow(9px 9px 0 rgba(5, 2, 10, .55)); }
+
+/* hero */
+.hero { display: grid; grid-template-columns: auto 1fr; gap: 48px; align-items: center; }
+.hero .emb { width: 312px; height: 300px; display: grid; place-items: center; --b: var(--red); overflow: hidden; position: relative;
+  background: radial-gradient(circle, color-mix(in srgb, var(--red) 30%, var(--panel)), var(--panel) 70%); }
+.hero .emb::before { content: ''; position: absolute; left: -50%; top: -50%; width: 200%; height: 200%;
+  background: repeating-conic-gradient(from 0deg at 50% 50%, color-mix(in srgb, var(--red) 16%, transparent) 0deg 9deg, transparent 9deg 18deg); animation: spin 60s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.hero .emb canvas { position: relative; filter: drop-shadow(9px 9px 0 rgba(8, 4, 14, .6)); }
+.kicker { color: var(--pink); margin-bottom: 18px; }
+.lead { font-size: 36px; line-height: 54px; color: var(--cream); margin-top: 24px; max-width: 900px; }
+.note { margin-top: 18px; color: var(--dim); }
+
+nav.toc { margin-top: 48px; display: flex; flex-wrap: wrap; gap: 12px 18px; }
+nav.toc a { text-decoration: none; padding: 6px 18px 8px; background: #241a35; border-left: 6px solid var(--c); color: var(--soft); }
+nav.toc a:hover { background: #31244a; color: var(--cream); }
+
+section { margin-top: 108px; scroll-margin-top: 24px; }
+.sechead { display: flex; align-items: center; gap: 24px; margin-bottom: 36px; }
+.sechead .num { color: var(--dim); }
+.sechead::after { content: ''; flex: 1; height: 6px; background: repeating-linear-gradient(90deg, #3d2d58 0 12px, transparent 12px 24px); }
+
+/* six moments */
+.games { display: grid; grid-template-columns: 1fr 1fr; gap: 42px; }
+@media (max-width: 1100px) { .games { grid-template-columns: 1fr; } }
+@media (min-width: 1700px) { .games { grid-template-columns: 1fr 1fr 1fr; } }
+.game { --b: var(--c); padding: 30px 32px 32px; display: flex; flex-direction: column; gap: 22px; height: 100%; }
+.game .top { display: flex; align-items: center; gap: 24px; }
+.game .ebox { width: 132px; height: 132px; flex: none; display: grid; place-items: center; --b: var(--c);
+  background: radial-gradient(circle, color-mix(in srgb, var(--c) 30%, var(--panel)), var(--panel) 72%); }
+.game .ebox canvas { filter: drop-shadow(6px 6px 0 rgba(8, 4, 14, .6)); }
+.game .gnum { color: var(--c); }
+.game h3 { font-weight: normal; font-size: 36px; line-height: 44px; color: var(--t); margin-top: 8px; }
+.game .src { color: var(--dim); margin-top: 4px; }
+.beats { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 16px; }
+.beats li { display: grid; grid-template-columns: 150px 1fr; gap: 18px; align-items: start; }
+.beats .tag { display: inline-block; padding: 1px 10px 3px; background: color-mix(in srgb, var(--c) 22%, #160f1f); color: var(--t);
+  font-size: 18px; line-height: 30px; text-transform: uppercase; letter-spacing: 1px; border-left: 4px solid var(--c); justify-self: start; }
+.beats p { color: var(--soft); }
+.lack { margin-top: auto; padding: 18px 22px; background: color-mix(in srgb, var(--c) 13%, #1c1429); border-left: 9px solid var(--c); }
+.lack .lbl { color: var(--t); font-size: 18px; line-height: 28px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+.lack p { color: var(--cream); }
+
+/* eight beats strip */
+.strip { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px 24px; }
+@media (min-width: 1700px) { .strip { grid-template-columns: repeat(8, 1fr); gap: 20px; } }
+.beat { height: 100%; position: relative; --b: #5a4a7a; padding: 18px 18px 22px; display: flex; flex-direction: column; gap: 10px; background: #241a35; }
+.beat .row { display: flex; align-items: center; justify-content: space-between; }
+.beat .bn { color: var(--gold); }
+.beat h3 { font-weight: normal; color: var(--gold); font-size: 24px; line-height: 32px; min-height: 64px; }
+.beat p { color: var(--soft); font-size: 24px; line-height: 34px; }
+.track { display: flex; gap: 9px; margin: 0 0 24px; align-items: center; }
+.track i { flex: 1; height: 6px; background: repeating-linear-gradient(90deg, var(--gold) 0 12px, transparent 12px 21px); opacity: .55; }
+
+/* scored */
+.intro { color: var(--soft); max-width: 1100px; }
+.legend { display: flex; flex-wrap: wrap; gap: 18px; margin: 30px 0 30px; align-items: center; }
+.legend .lab { color: var(--dim); }
+.chip { display: inline-block; padding: 2px 14px 4px; color: #160f1f; background: var(--sc); font-size: 24px; line-height: 32px; letter-spacing: 1px;
+  box-shadow: inset 0 3px 0 color-mix(in srgb, #fff 35%, var(--sc)), inset 0 -4px 0 color-mix(in srgb, #000 30%, var(--sc)); }
+.chip.missing { --sc: var(--missing); color: #fff3c4; } .chip.weak { --sc: var(--weak); } .chip.half { --sc: var(--half); }
+.tbl { display: flex; flex-direction: column; gap: 14px; }
+.tr { display: grid; grid-template-columns: 330px 150px 1fr; gap: 0 30px; align-items: center; padding: 20px 28px 20px 24px;
+  border-left: 12px solid var(--sc); background: linear-gradient(90deg, color-mix(in srgb, var(--sc) 24%, var(--panel)), var(--panel) 42%); }
+.tr.missing { --sc: var(--missing); } .tr.weak { --sc: var(--weak); } .tr.half { --sc: var(--half); }
+.tr .bname { display: flex; align-items: center; gap: 16px; color: var(--cream); font-size: 30px; line-height: 38px; }
+.tr .bname .n { color: var(--sc); font-size: 36px; width: 30px; flex: none; }
+.tr .today { color: var(--soft); }
+.tr .today b { color: var(--cream); }
+.thead { display: grid; grid-template-columns: 330px 150px 1fr; gap: 0 30px; padding: 0 28px 0 36px; color: var(--gold); }
+@media (max-width: 1100px) { .tr, .thead { grid-template-columns: 260px 140px 1fr; } }
+.tally { margin-top: 36px; --b: var(--gold); padding: 24px 30px; display: flex; align-items: center; gap: 36px; flex-wrap: wrap;
+  background: linear-gradient(90deg, #3d2d1a, var(--panel) 60%); }
+.tally .sq { display: flex; gap: 8px; }
+.tally .sq i { width: 36px; height: 36px; background: var(--sc); box-shadow: inset 0 -6px 0 rgba(0,0,0,.3), inset 0 4px 0 rgba(255,255,255,.25); }
+.tally .sq i.missing { --sc: var(--missing); } .tally .sq i.weak { --sc: var(--weak); } .tally .sq i.half { --sc: var(--half); }
+.tally p { font-size: 30px; line-height: 42px; flex: 1; min-width: 480px; }
+
+/* where to look */
+.looks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+@media (max-width: 1100px) { .looks { grid-template-columns: 1fr; } }
+.look { --b: #5a4a7a; padding: 26px 28px 30px; }
+.look .k { font-size: 30px; line-height: 42px; color: var(--gold); margin-bottom: 14px; }
+.look p { color: var(--soft); }
+.next { margin-top: 60px; --b: var(--cyan); padding: 26px 32px; display: flex; align-items: center; gap: 32px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--cyan) 18%, var(--panel)), var(--panel) 55%); }
+.next p { font-size: 30px; line-height: 44px; color: var(--cream); flex: 1; }
+.next a { white-space: nowrap; text-decoration: none; color: #160f1f; background: var(--cyan); padding: 10px 26px 12px;
+  box-shadow: inset 0 4px 0 #bdf3fb, inset 0 -6px 0 #2f8aa0; }
+.next a:hover { filter: brightness(1.1); }
+footer { margin-top: 54px; color: var(--dim); font-size: 18px; line-height: 28px; }
+@media (prefers-reduced-motion: reduce) { .hero .emb::before { animation: none; } }
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="sh"><div class="emb frame"><canvas class="art" data-art="heist" data-scale="7"></canvas></div></div>
+    <div>
+      <div class="kicker"><i class="pt" data-s="6">NAMEBOUND</i></div>
+      <h1><i class="pt" data-s="18" style="color:#ff8a8f">THE HEIST</i></h1>
+      <p class="lead ts3">Six moments from other games that reliably thrill, taken apart, and our naming scored against what they share.</p>
+      <p class="note">These are written from memory of the games, not from fresh footage.</p>
+    </div>
+  </header>
+
+  <nav class="toc">
+    <a href="#moments" style="--c:#f4b41b">The six moments</a>
+    <a href="#beats" style="--c:#5fcde4">The eight beats they share</a>
+    <a href="#scored" style="--c:#e43b44">Our naming, scored</a>
+    <a href="#look" style="--c:#99e550">What this says about where to look</a>
+  </nav>
+
+  <section id="moments">
+    <div class="sechead"><i class="pt" data-s="9" style="color:#f4b41b">THE SIX MOMENTS</i></div>
+    <div class="games">
+
+      <article class="sh"><div class="game frame" style="--c:#f4b41b;--t:#ffd56b">
+        <div class="top"><div class="ebox frame"><canvas class="art" data-art="wish" data-scale="4"></canvas></div>
+          <div><i class="pt gnum" data-s="6">1</i><h3 class="ts3">A gacha pull</h3><div class="src">Genshin Impact's wish</div></div></div>
+        <ul class="beats">
+          <li><span class="tag">Before</span><p>the banner shows the one character you want. You know the odds are poor.</p></li>
+          <li><span class="tag">The tell</span><p>a shooting star crosses the sky. Its colour (blue, purple or gold) tells you the rarity before anything else is shown.</p></li>
+          <li><span class="tag">The wind-up</span><p>a few seconds between the star and the character, when the result is settled and you can still hope.</p></li>
+          <li><span class="tag">The reveal</span><p>a silhouette, then the character, with their own pose and line.</p></li>
+        </ul>
+        <div class="lack"><div class="lbl">What it has that we lack</div><p><b>the wish and the tell.</b> You know what you want before you start, and you learn "this one is special" a beat before you learn what it is.</p></div>
+      </div></article>
+
+      <article class="sh"><div class="game frame" style="--c:#e43b44;--t:#ff8a8f">
+        <div class="top"><div class="ebox frame"><canvas class="art" data-art="cards" data-scale="4"></canvas></div>
+          <div><i class="pt gnum" data-s="6">2</i><h3 class="ts3">A hand scoring</h3><div class="src">Balatro</div></div></div>
+        <ul class="beats">
+          <li><span class="tag">Before</span><p>you built this hand and these jokers yourself, and you can see the score you need.</p></li>
+          <li><span class="tag">The count</span><p>cards score one at a time. Chips and multiplier tick up, and each joker fires in order, with the sound rising in pitch.</p></li>
+          <li><span class="tag">The tell</span><p>when the hand is going to clear the target, the score catches fire.</p></li>
+        </ul>
+        <div class="lack"><div class="lbl">What it has that we lack</div><p><b>every cause is shown at the moment it changes a number.</b> You watch your own choices pay out one by one.</p></div>
+      </div></article>
+
+      <article class="sh"><div class="game frame" style="--c:#5fcde4;--t:#9be6f4">
+        <div class="top"><div class="ebox frame"><canvas class="art" data-art="evolve" data-scale="4"></canvas></div>
+          <div><i class="pt gnum" data-s="6">3</i><h3 class="ts3">An evolution</h3><div class="src">Pokémon</div></div></div>
+        <ul class="beats">
+          <li><span class="tag">Before</span><p>you have seen the evolved form on rivals and wanted it.</p></li>
+          <li><span class="tag">The wind-up</span><p>"What? It is evolving!" The sprite flashes between the two shapes as a white silhouette, with its own music.</p></li>
+          <li><span class="tag">The reveal</span><p>the new form, a fanfare, and a new look that it keeps in every fight afterwards.</p></li>
+        </ul>
+        <div class="lack"><div class="lbl">What it has that we lack</div><p><b>the result is a picture, recognised in a second,</b> and it stays on the creature for good.</p></div>
+      </div></article>
+
+      <article class="sh"><div class="game frame" style="--c:#b58cf0;--t:#d7c0ff">
+        <div class="top"><div class="ebox frame"><canvas class="art" data-art="relic" data-scale="4"></canvas></div>
+          <div><i class="pt gnum" data-s="6">4</i><h3 class="ts3">A relic</h3><div class="src">Slay the Spire</div></div></div>
+        <ul class="beats">
+          <li><span class="tag">Before</span><p>a boss relic is a pick of one from three, so the result is yours.</p></li>
+          <li><span class="tag">Afterwards</span><p>the relic sits on screen all run, and it flashes every single time it does something.</p></li>
+        </ul>
+        <div class="lack"><div class="lbl">What it has that we lack</div><p><b>it keeps showing up.</b> You learn what a pick was worth by watching it fire.</p></div>
+      </div></article>
+
+      <article class="sh"><div class="game frame" style="--c:#df7126;--t:#ffb47a">
+        <div class="top"><div class="ebox frame"><canvas class="art" data-art="chest" data-scale="4"></canvas></div>
+          <div><i class="pt gnum" data-s="6">5</i><h3 class="ts3">A treasure chest</h3><div class="src">Vampire Survivors</div></div></div>
+        <ul class="beats">
+          <li><span class="tag">The tell</span><p>the chest opens with one, three or five beams, and the music tells you which before the items land.</p></li>
+          <li><span class="tag">The wind-up</span><p>a long, silly, over-the-top fountain of coins while the items spin.</p></li>
+          <li><span class="tag">First use</span><p>you are back in the fight a second later with the upgrade already working.</p></li>
+        </ul>
+        <div class="lack"><div class="lbl">What it has that we lack</div><p><b>first use straight away,</b> and a ceremony that is fun even when the result is ordinary.</p></div>
+      </div></article>
+
+      <article class="sh"><div class="game frame" style="--c:#99e550;--t:#bdf28a">
+        <div class="top"><div class="ebox frame"><canvas class="art" data-art="boon" data-scale="4"></canvas></div>
+          <div><i class="pt gnum" data-s="6">6</i><h3 class="ts3">A boon</h3><div class="src">Hades</div></div></div>
+        <ul class="beats">
+          <li><span class="tag">Before</span><p>the door shows which god is in the next room, so you walk in already hoping for something.</p></li>
+          <li><span class="tag">The reveal</span><p>the god arrives and speaks, then offers three boons with rarity colours.</p></li>
+          <li><span class="tag">First use</span><p>the next room starts at once, and your attack now looks and sounds different.</p></li>
+        </ul>
+        <div class="lack"><div class="lbl">What it has that we lack</div><p><b>the choice changes what your attack looks like,</b> not only what it does.</p></div>
+      </div></article>
+
+    </div>
+  </section>
+
+  <section id="beats">
+    <div class="sechead"><i class="pt" data-s="9" style="color:#5fcde4">THE EIGHT BEATS THEY SHARE</i></div>
+    <div class="strip">
+      <div class="sh"><div class="beat frame"><div class="row"><i class="pt bn" data-s="9">1</i><canvas class="art" data-art="b_wish" data-scale="4"></canvas></div><h3>The wish</h3><p>You know what you are hoping for before it starts.</p></div></div>
+      <div class="sh"><div class="beat frame"><div class="row"><i class="pt bn" data-s="9">2</i><canvas class="art" data-art="b_tell" data-scale="4"></canvas></div><h3>The tell</h3><p>A signal that this one is special, a beat before you see what it is.</p></div></div>
+      <div class="sh"><div class="beat frame"><div class="row"><i class="pt bn" data-s="9">3</i><canvas class="art" data-art="b_wind" data-scale="3"></canvas></div><h3>The wind‑up</h3><p>The result is settled but hidden, long enough to hope.</p></div></div>
+      <div class="sh"><div class="beat frame"><div class="row"><i class="pt bn" data-s="9">4</i><canvas class="art" data-art="b_eye" data-scale="4"></canvas></div><h3>A reveal you read at a glance</h3><p>Picture, colour and sound first. Words after.</p></div></div>
+      <div class="sh"><div class="beat frame"><div class="row"><i class="pt bn" data-s="9">5</i><canvas class="art" data-art="b_quill" data-scale="4"></canvas></div><h3>It is yours</h3><p>The result traces back to something you did.</p></div></div>
+      <div class="sh"><div class="beat frame"><div class="row"><i class="pt bn" data-s="9">6</i><canvas class="art" data-art="b_sword" data-scale="4"></canvas></div><h3>First use straight away</h3><p>You see it work within a minute.</p></div></div>
+      <div class="sh"><div class="beat frame"><div class="row"><i class="pt bn" data-s="9">7</i><canvas class="art" data-art="b_flash" data-scale="4"></canvas></div><h3>It keeps showing up</h3><p>Every time it does something, it shows.</p></div></div>
+      <div class="sh"><div class="beat frame"><div class="row"><i class="pt bn" data-s="9">8</i><canvas class="art" data-art="b_topfloor" data-scale="4"></canvas></div><h3>A real top and a funny floor</h3><p>The rare result does happen, and the bad result is still worth having.</p></div></div>
+    </div>
+  </section>
+
+  <section id="scored">
+    <div class="sechead"><i class="pt" data-s="9" style="color:#ff8a8f">OUR NAMING, SCORED</i></div>
+    <p class="intro">Scored for hiring a hunter, which is the most common naming. Figures are from the independent play-through with the real Oracle on 843 names.</p>
+    <div class="legend"><span class="lab">Score:</span><span class="chip missing">MISSING</span><span class="chip weak">WEAK</span><span class="chip half">HALF</span></div>
+    <div class="tbl">
+      <div class="thead"><i class="pt" data-s="6">BEAT</i><i class="pt" data-s="6">SCORE</i><i class="pt" data-s="6">TODAY</i></div>
+      <div class="tr missing"><div class="bname"><span class="n">1</span>The wish</div><div><span class="chip missing">MISSING</span></div>
+        <p class="today">Every recruit is the same blank row. Nothing says what a great result would be. <b>Boss naming does have this:</b> a hint, a region and a stated trade-off.</p></div>
+      <div class="tr missing"><div class="bname"><span class="n">2</span>The tell</div><div><span class="chip missing">MISSING</span></div>
+        <p class="today">Nothing signals a special result before the text appears.</p></div>
+      <div class="tr weak"><div class="bname"><span class="n">3</span>The wind-up</div><div><span class="chip weak">WEAK</span></div>
+        <p class="today">"The Oracle reads..." lasts under a second, and the town log has already given away the class.</p></div>
+      <div class="tr weak"><div class="bname"><span class="n">4</span>A reveal you read at a glance</div><div><span class="chip weak">WEAK</span></div>
+        <p class="today">Three different names gave the same warrior sprite. The result is lines of small text with percentages.</p></div>
+      <div class="tr half"><div class="bname"><span class="n">5</span>It is yours</div><div><span class="chip half">HALF</span></div>
+        <p class="today"><b>Good:</b> each trait is traced to the word that caused it. <b>Bad:</b> the biggest swing, potential, is the world's roll, and the name moves it 4% of the time.</p></div>
+      <div class="tr missing"><div class="bname"><span class="n">6</span>First use straight away</div><div><span class="chip missing">MISSING</span></div>
+        <p class="today">After the reveal you are back in town.</p></div>
+      <div class="tr weak"><div class="bname"><span class="n">7</span>It keeps showing up</div><div><span class="chip weak">WEAK</span></div>
+        <p class="today">Only 16% of the traits names wake can ever show in a fight. 79% of hunt fights show none.</p></div>
+      <div class="tr missing"><div class="bname"><span class="n">8</span>A real top and a funny floor</div><div><span class="chip missing">MISSING</span></div>
+        <p class="today"><b>Top:</b> a signature trait for 0.1% of names, five stars for none. <b>Floor:</b> 78% of names get a small silent stat penalty. The floor you laughed at in the alpha was a stupid trait, not a number.</p></div>
+    </div>
+    <div class="sh"><div class="tally frame">
+      <div class="sq" aria-hidden="true"><i class="missing"></i><i class="missing"></i><i class="weak"></i><i class="weak"></i><i class="half"></i><i class="missing"></i><i class="weak"></i><i class="missing"></i></div>
+      <p class="ts3"><b>Tally:</b> three missing outright, one missing at both ends, three weak, one half there.</p>
+    </div></div>
+  </section>
+
+  <section id="look">
+    <div class="sechead"><i class="pt" data-s="9" style="color:#99e550">WHAT THIS SAYS ABOUT|WHERE TO LOOK</i></div>
+    <div class="looks">
+      <div class="sh"><div class="look frame" style="--b:#e43b44"><p class="k ts3">The gaps are at both ends of the moment.</p>
+        <p>Nothing to hope for going in, and nothing to watch coming out. The middle, where the Oracle traces a trait to a word, is the part that already works.</p></div></div>
+      <div class="sh"><div class="look frame" style="--b:#99e550"><p class="k ts3">Boss naming is our own proof.</p>
+        <p>It has the wish and the trade-off, and it is the one naming that felt like a decision.</p></div></div>
+      <div class="sh"><div class="look frame" style="--b:#ff8a3d"><p class="k ts3">Beat 8 is partly a scale problem.</p>
+        <p>The rare results exist on paper but the Oracle's scores do not reach them.</p></div></div>
+    </div>
+    <div class="sh"><div class="next frame"><canvas class="art" data-art="reel" data-scale="3"></canvas>
+      <p class="ts3">The Reel turns each missing beat into a short clip, so you can react to them one at a time.</p>
+      <a href="../reel/index.html">Open the Reel</a></div></div>
+  </section>
+
+  <footer>Namebound · The Heist</footer>
+</div>
+
+<script>
+(() => {
+'use strict';
+// ---------------------------------------------------------------- palette (game/src/art/palette.ts)
+const C = {
+  ink: '#2b1d2e', night: '#1b1424', plum: '#3e2a4f', panel: '#2a1f3d', panelLight: '#3d2d58',
+  grass: '#6abe30', grassDark: '#5aa028', grassLight: '#8fd14f', grassDeep: '#3f7a2a',
+  dirt: '#d9a066', dirtDark: '#b97d4b', wood: '#8f563b', woodDark: '#663931', woodLight: '#b0764e',
+  stone: '#9badb7', stoneDark: '#697882', stoneLight: '#cbdbfc',
+  roofRed: '#d95763', roofRedDark: '#ac3232', roofBlue: '#5b6ee1', roofBlueDark: '#3f3f74',
+  roofOrange: '#df7126', roofOrangeDark: '#a8501b', roofGreen: '#4b8b3b', roofGreenDark: '#2f5a26',
+  white: '#ffffff', cream: '#fff3c4', yellow: '#fbf236', gold: '#f2c14e', goldDark: '#c48a2c',
+  skin: '#eec39a', skinDark: '#d9a066', red: '#e43b44', green: '#99e550', blue: '#5fcde4', glass: '#cbdbfc',
+  glow: '#ffb44e', flowerPink: '#ff8fb1', flowerWhite: '#f4f4f4',
+};
+
+function shade(c, f) {
+  const n = parseInt(c.slice(1), 16);
+  const k = (v) => Math.max(0, Math.min(255, Math.round(v * f)));
+  return '#' + ((k((n >> 16) & 255) << 16) | (k((n >> 8) & 255) << 8) | k(n & 255)).toString(16).padStart(6, '0');
+}
+function mix(a, b, t) {
+  const x = parseInt(a.slice(1), 16), y = parseInt(b.slice(1), 16);
+  const ch = (s) => Math.round(((x >> s) & 255) * (1 - t) + ((y >> s) & 255) * t);
+  return '#' + ((ch(16) << 16) | (ch(8) << 8) | ch(0)).toString(16).padStart(6, '0');
+}
+function seeded(seed) { let a = seed >>> 0; return () => { a = (a * 1664525 + 1013904223) >>> 0; return a / 4294967296; }; }
+function toHex(rgb) {
+  const m = rgb.match(/\d+/g); if (!m) return '#ffffff';
+  return '#' + m.slice(0, 3).map((v) => (+v).toString(16).padStart(2, '0')).join('');
+}
+
+// ---------------------------------------------------------------- Pix (port of game/src/art/pixel.ts)
+class Pix {
+  constructor(w, h) { this.w = w; this.h = h; this.g = new Array(w * h).fill(null); }
+  get(x, y) { return x < 0 || y < 0 || x >= this.w || y >= this.h ? null : this.g[y * this.w + x]; }
+  px(x, y, c) { x = Math.floor(x); y = Math.floor(y); if (x < 0 || y < 0 || x >= this.w || y >= this.h) return this; this.g[y * this.w + x] = c; return this; }
+  rect(x, y, w, h, c) { for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) this.px(x + i, y + j, c); return this; }
+  ell(cx, cy, rx, ry, c) {
+    for (let y = Math.floor(cy - ry - 1); y <= cy + ry + 1; y++) for (let x = Math.floor(cx - rx - 1); x <= cx + rx + 1; x++) {
+      const dx = (x + 0.5 - cx) / rx, dy = (y + 0.5 - cy) / ry; if (dx * dx + dy * dy <= 1) this.px(x, y, c);
+    }
+    return this;
+  }
+  poly(pts, c) {
+    const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+    for (let y = Math.floor(Math.min(...ys)); y <= Math.max(...ys); y++) for (let x = Math.floor(Math.min(...xs)); x <= Math.max(...xs); x++) if (inside(x + 0.5, y + 0.5, pts)) this.px(x, y, c);
+    return this;
+  }
+  line(x0, y0, x1, y1, c) {
+    x0 = Math.round(x0); y0 = Math.round(y0); x1 = Math.round(x1); y1 = Math.round(y1);
+    const dx = Math.abs(x1 - x0), sx = x0 < x1 ? 1 : -1, dy = -Math.abs(y1 - y0), sy = y0 < y1 ? 1 : -1; let err = dx + dy;
+    for (;;) { this.px(x0, y0, c); if (x0 === x1 && y0 === y1) break; const e2 = 2 * err; if (e2 >= dy) { err += dy; x0 += sx; } if (e2 <= dx) { err += dx; y0 += sy; } }
+    return this;
+  }
+  map(rows, pal, ox = 0, oy = 0) { rows.forEach((row, y) => [...row].forEach((ch, x) => { if (ch !== '.' && ch !== ' ' && pal[ch]) this.px(ox + x, oy + y, pal[ch]); })); return this; }
+  outline(c = C.ink) {
+    const add = [];
+    for (let y = 0; y < this.h; y++) for (let x = 0; x < this.w; x++) {
+      if (this.get(x, y)) continue;
+      const n = [this.get(x - 1, y), this.get(x + 1, y), this.get(x, y - 1), this.get(x, y + 1)];
+      if (n.some((v) => v && v !== c)) add.push(y * this.w + x);
+    }
+    for (const i of add) this.g[i] = c;
+    return this;
+  }
+  swap(from, to) { this.g = this.g.map((v) => (v === from ? to : v)); return this; }
+  recolor(fn) { this.g = this.g.map((v) => (v ? fn(v) : v)); return this; }
+  blit(src, ox, oy) { for (let y = 0; y < src.h; y++) for (let x = 0; x < src.w; x++) { const v = src.g[y * src.w + x]; if (v) this.px(ox + x, oy + y, v); } return this; }
+  copy() { const p = new Pix(this.w, this.h); p.g = this.g.slice(); return p; }
+  canvas() {
+    const cv = document.createElement('canvas'); cv.width = this.w; cv.height = this.h;
+    const ctx = cv.getContext('2d'); const img = ctx.createImageData(this.w, this.h); const d = img.data;
+    for (let i = 0; i < this.g.length; i++) { const v = this.g[i]; if (!v) continue; const n = parseInt(v.slice(1), 16); d[i * 4] = n >> 16; d[i * 4 + 1] = (n >> 8) & 255; d[i * 4 + 2] = n & 255; d[i * 4 + 3] = 255; }
+    ctx.putImageData(img, 0, 0); return cv;
+  }
+}
+function inside(x, y, pts) {
+  let c = false;
+  for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) { const [xi, yi] = pts[i], [xj, yj] = pts[j]; if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c; }
+  return c;
+}
+
+// ---------------------------------------------------------------- the game's 3x5 font (game/src/art/font.ts)
+const G = {
+  ' ': '000/000/000/000/000',
+  A: '010/101/111/101/101', B: '110/101/110/101/110', C: '011/100/100/100/011', D: '110/101/101/101/110',
+  E: '111/100/110/100/111', F: '111/100/110/100/100', G: '011/100/101/101/011', H: '101/101/111/101/101',
+  I: '111/010/010/010/111', J: '001/001/001/101/010', K: '101/101/110/101/101', L: '100/100/100/100/111',
+  M: '101/111/111/101/101', N: '110/101/101/101/101', O: '010/101/101/101/010', P: '110/101/110/100/100',
+  Q: '010/101/101/110/011', R: '110/101/110/101/101', S: '011/100/010/001/110', T: '111/010/010/010/010',
+  U: '101/101/101/101/111', V: '101/101/101/101/010', W: '101/101/111/111/101', X: '101/101/010/101/101',
+  Y: '101/101/010/010/010', Z: '111/001/010/100/111',
+  '0': '111/101/101/101/111', '1': '010/110/010/010/111', '2': '110/001/010/100/111', '3': '110/001/010/001/110',
+  '4': '101/101/111/001/001', '5': '111/100/110/001/110', '6': '011/100/111/101/111', '7': '111/001/010/010/010',
+  '8': '111/101/111/101/111', '9': '111/101/111/001/110',
+  '.': '000/000/000/000/010', ',': '000/000/000/010/100', '!': '010/010/010/000/010', '?': '110/001/010/000/010',
+  ':': '000/010/000/010/000', '-': '000/000/111/000/000', '+': '000/010/111/010/000', '/': '001/001/010/100/100',
+  "'": '010/010/000/000/000', '%': '101/001/010/100/101', '=': '000/111/000/111/000',
+};
+function ptPix(text, color, opt = {}) {
+  const lines = text.toUpperCase().split('|');
+  const cols = Math.max(...lines.map((l) => l.length));
+  const sh = opt.shadow === false ? 0 : 1; const sx = opt.sx ?? 1, sy = opt.sy ?? 1;
+  const p = new Pix(Math.max(1, cols * 4 - 1 + sh * sx), lines.length * 6 - 1 + sh * sy);
+  const dark = shade(color, 0.8);
+  const passes = sh ? [[sx, sy, opt.sc || '#0b0710'], [0, 0, null]] : [[0, 0, null]];
+  for (const [ox, oy, sc] of passes) lines.forEach((ln, li) => {
+    const off = opt.center ? Math.floor(((cols - ln.length) * 4) / 2) : 0;
+    [...ln].forEach((ch, ci) => {
+      (G[ch] || G['?']).split('/').forEach((r, ry) => [...r].forEach((b, rx) => {
+        if (b === '1') p.px(off + ci * 4 + rx + ox, li * 6 + ry + oy, sc || (opt.two && ry >= 3 ? dark : color));
+      }));
+    });
+  });
+  return p;
+}
+
+// ---------------------------------------------------------------- hunters (game/src/art/gen.ts)
+// 8x10 maps. T tint, t tint shade, h accent (hat/trim), s skin, e eye, B belt, l legs, f feet, w blade,
+// W handle/staff, m gem, g bow, y holy gold, c cape.
+const HUNTER_MAPS = {
+  warrior: [
+    ['.hhhh..w', 'hhhhhh.w', 'sesses.w', 'ssssss.w', 'sTTTTsWW', 'cTttTc..', 'cTBBTc..', '.TTTT...', '.l..l...', '.f..f...'],
+    ['.hhhh...', 'hhhhhh.w', 'sesses.w', 'ssssss.w', 'sTTTTs.w', 'cTttTWW.', 'cTBBTc..', '.TTTT...', '..ll....', '..ff....'],
+  ],
+  mage: [
+    ['..T....m', '.TTT...W', 'hhhhhh.W', 'sesses.W', 'ssssss.W', 'TTTTTTsW', 'cTttTc.W', 'cTBBTc.W', 'TTTTTT..', '.f..f...'],
+    ['..T.....', '.TTT...m', 'hhhhhh.W', 'sesses.W', 'ssssss.W', 'TTTTTTsW', 'cTttTc.W', 'cTBBTc.W', 'TTTTTT.W', '..ff....'],
+  ],
+  ranger: [
+    ['.hhhh.g.', 'hhhhhh.g', 'hesseh.g', 'hssssh.g', 'sTTTTs.g', 'cTBBTc.g', 'cTttTcg.', '.TTTT...', '.l..l...', '.f..f...'],
+    ['.hhhh...', 'hhhhhh.g', 'hesseh.g', 'hssssh.g', 'sTTTTs.g', 'cTBBTc.g', 'cTttTc.g', '.TTTT.g.', '..ll....', '..ff....'],
+  ],
+  cleric: [
+    ['.hhhh..y', 'hTTTTh.W', 'TesseT.W', 'TssssT.W', 'sTTTTsW.', 'cTyyTc.W', 'cTBBTc.W', 'TTTTTT.W', 'TTTTTT..', '.f..f...'],
+    ['.hhhh...', 'hTTTTh.y', 'TesseT.W', 'TssssT.W', 'sTTTTs.W', 'cTyyTc.W', 'cTBBTc.W', 'TTTTTT.W', 'TTTTTT.W', '..ff....'],
+  ],
+};
+const CLASS = {
+  warrior: { tint: '#c94f4f', accent: '#e8c170' }, mage: { tint: '#4f6fc9', accent: '#b8d4ff' },
+  ranger: { tint: '#4f9c5a', accent: '#c9a26b' }, cleric: { tint: '#e8e0c8', accent: '#e8c94f' },
+};
+// A hunter drawn into a 16x18 box (map at 4,5) so names can add hair, capes, shields, buckets.
+// o: { body, tint, accent, f, gold, cape, eyes:'shut', mods:[...] }
+function hunterPix(o) {
+  const body = o.body || 'warrior', f = o.f || 0;
+  const tint = o.tint || CLASS[body].tint, accent = o.accent || CLASS[body].accent;
+  const pal = { T: tint, t: shade(tint, 0.75), h: accent, s: C.skin, e: C.ink, B: o.gold ? C.gold : C.woodDark, l: shade(tint, 0.5), f: C.woodDark,
+    w: '#e8eef8', W: C.wood, m: mix(accent, '#ffffff', 0.3), g: C.woodLight, y: C.gold };
+  if (o.cape) pal.c = o.cape;
+  if (o.eyes === 'shut') pal.e = '#b07a5a';
+  const p = new Pix(16, 18); const X = 4, Y = 5;
+  let rows = [...HUNTER_MAPS[body][f]];
+  const mods = o.mods || [];
+  if (mods.includes('stoop')) { // head slumps forward and down
+    rows = rows.map((r) => r);
+    const head = rows.slice(0, 4);
+    rows[0] = '........'; rows = ['........', ...head.map((r) => '.' + r.slice(0, 7)), ...rows.slice(5)].slice(0, 10);
+    rows[4] = rows[4].replace(/s/g, 's');
+  }
+  if (mods.includes('stick')) rows = rows.map((r) => r.slice(0, 6) + '..');
+  p.map(rows, pal, X, Y);
+  if (o.cape && mods.includes('longcape')) { // cape trails behind and below
+    for (let y = 10; y <= 15; y++) { p.px(X - 1, y, o.cape); p.px(X + 6, y, o.cape); }
+    p.px(X - 2, 14, o.cape).px(X - 2, 15, shade(o.cape, 0.8)).px(X + 7, 15, shade(o.cape, 0.8)).px(X - 1, 16, shade(o.cape, 0.8));
+  }
+  if (mods.includes('flamehair')) {
+    const fl = f ? ['..r.y.r.', '.ryoory.', 'roooyoor', 'oyyoyyoo'] : ['.r..r.y.', '.oryroo.', 'royooyor', 'ooyyooyo'];
+    p.map(fl, { r: '#e43b44', o: '#df7126', y: C.yellow }, X - 1, Y - 3);
+    p.px(X + 6, Y + 1, '#df7126');
+  }
+  if (mods.includes('beard')) {
+    const by = mods.includes('stoop') ? Y + 4 : Y + 3;
+    const bx = mods.includes('stoop') ? X + 1 : X;
+    p.rect(bx + 1, by, 4, 2, '#dfe4ee').rect(bx + 2, by + 2, 2, 2, '#dfe4ee').px(bx + 2, by + 3, '#b8c0cc').px(bx + 3, by + 4, '#dfe4ee');
+    p.px(bx + 1, by - 1, '#dfe4ee').px(bx + 4, by - 1, '#dfe4ee');
+  }
+  if (mods.includes('stick')) { for (let y = Y + 3; y <= Y + 10; y++) p.px(X + 7, y, C.wood); p.px(X + 7, Y + 2, C.woodDark).px(X + 6, Y + 2, C.woodDark); }
+  if (mods.includes('shell')) { // turtle-shell shield on the near arm
+    p.ell(X - 0.5, Y + 8, 2.6, 3.1, '#2f5a26').ell(X - 0.5, Y + 8, 1.9, 2.4, '#4b8b3b');
+    p.px(X - 1, Y + 7, '#8fd14f').px(X, Y + 7, '#8fd14f').px(X - 1, Y + 9, '#8fd14f').px(X, Y + 9, '#8fd14f').px(X - 2, Y + 8, '#2f5a26').px(X + 1, Y + 8, '#2f5a26');
+  }
+  if (mods.includes('bucket')) { // an upside-down bucket, over the eyes
+    p.map(['...kk...', '..k..k..', '.MMMMMM.', '.MmmmmM.', '.MmmmmM.', 'DDDDDDDD'], { k: '#4a4a52', M: '#9badb7', m: '#cbdbfc', D: '#697882' }, X - 1, Y - 3);
+    p.px(X + 1, Y + 1, '#ffffff');
+  }
+  if (mods.includes('laces')) {
+    const fy = Y + 9;
+    p.px(X - 1, fy + 1, C.cream).px(X - 2, fy + 1, C.cream).px(X + 3, fy + 1, C.cream).px(X + 6, fy + 1, C.cream).px(X + 7, fy + 1, C.cream).px(X + 2, fy, C.cream);
+  }
+  if (mods.includes('nightcap')) {
+    p.map(['......w', '.....bb', '...bbb.', '.bbbbb.', 'bbbbbbb'], { b: '#5b6ee1', w: C.white }, X - 1, Y - 3);
+  }
+  if (mods.includes('crown')) p.map(['y.y.y', 'yyyyy'], { y: C.gold }, X + 1, Y - 2);
+  p.outline();
+  return p;
+}
+function silhouette(pix, fill = '#0b0710', rim = '#3d2d58') {
+  const p = pix.copy(); p.recolor((v) => (v === C.ink ? rim : fill)); return p;
+}
+function tintAll(pix, c, t = 1) { const p = pix.copy(); p.recolor((v) => mix(v, c, t)); return p; }
+
+// ---------------------------------------------------------------- monsters (game/src/art/sprites.ts)
+function slime() {
+  const p = new Pix(16, 14);
+  p.ell(8, 8.5, 7, 5.5, '#3b9fd0').ell(8, 8, 6.2, 4.8, C.blue); p.ell(5, 5.5, 1.6, 1.2, C.glass).px(4, 5, C.white);
+  p.rect(6, 8, 1, 2, C.ink).rect(10, 8, 1, 2, C.ink).rect(7, 11, 3, 1, '#2a6f99');
+  return p.outline();
+}
+function troll(o = {}) {
+  const p = new Pix(22, 24);
+  const g = o.g || '#7a9a4a', d = o.d || '#58733a', l = o.l || '#8fae5a';
+  p.rect(18, 4, 3, 13, C.wood).rect(17, 3, 5, 4, C.woodDark).px(17, 3, C.stoneLight);
+  p.ell(10, 14, 7.5, 6.5, g).ell(10, 15, 5, 4.5, l);
+  p.ell(10, 5.5, 4.5, 4, g);
+  if (o.look === 'side') p.px(7, 5, C.ink).px(11, 5, C.ink); else p.px(8, 5, C.ink).px(12, 5, C.ink);
+  p.rect(9, 7, 3, 1, d).px(8, 8, C.cream).px(12, 8, C.cream);
+  if (o.tusks) p.px(8, 7, C.cream).px(12, 7, C.cream).px(8, 6, C.cream).px(12, 6, C.cream);
+  p.rect(2, 12, 3, 7, d).rect(16, 11, 3, 6, d);
+  p.rect(6, 18, 9, 3, C.woodDark);
+  p.rect(6, 20, 3, 3, d).rect(12, 20, 3, 3, d);
+  return p.outline();
+}
+function wolf() {
+  const p = new Pix(20, 14);
+  const g = '#8a8fa8', d = '#5d6178', l = '#c7cbe0';
+  p.ell(11, 7, 6.5, 3.5, g); p.ell(4.5, 5, 3.5, 3, g).rect(0, 5, 3, 2, g);
+  p.poly([[3, 3], [4, 0], [6, 3]], d).poly([[6, 3], [7, 0], [8, 3]], d); p.poly([[16, 5], [19, 1], [19, 4], [17, 8]], d);
+  p.rect(6, 9, 2, 4, d).rect(9, 9, 2, 4, g).rect(13, 9, 2, 4, d).rect(16, 9, 2, 4, g); p.rect(8, 8, 8, 2, l);
+  p.px(3, 4, C.yellow).px(0, 5, C.ink).px(1, 7, C.white);
+  return p.outline();
+}
+function dragon(f, o = {}) {
+  const p = new Pix(42, 32);
+  const R = o.R || '#d95763', D = o.D || '#ac3232', Y = o.Y || '#f2c14e', M = o.M || '#8a2f3a', Wc = o.W || '#df7126';
+  p.poly(f === 0 ? [[22, 14], [30, 1], [39, 5], [36, 14]] : [[22, 14], [34, 22], [40, 18], [34, 12]], M);
+  p.poly([[32, 19], [41, 24], [40, 27], [31, 23]], R).poly([[38, 23], [42, 21], [41, 27]], D);
+  p.ell(23, 19, 10, 7, R).ell(22, 22, 7, 3.5, Y);
+  for (let x = 17; x < 28; x += 3) p.px(x, 22, '#d9a03a');
+  p.poly([[13, 17], [17, 12], [12, 7], [8, 11]], R);
+  p.ell(9, 9, 5, 4, R).rect(1, 9, 6, 3, R).rect(1, 11, 6, 1, D);
+  p.poly([[9, 5], [13, 0], [12, 6]], C.cream).poly([[6, 6], [7, 1], [9, 6]], C.cream);
+  p.px(8, 8, o.eye || C.yellow).px(9, 8, C.ink).px(2, 9, C.ink); p.px(2, 12, C.white).px(4, 12, C.white);
+  if (o.mouth) p.rect(1, 11, 5, 2, o.mouth);
+  for (let x = 16; x < 31; x += 4) p.px(x, 12, D).px(x + 1, 11, D);
+  p.rect(16, 24, 4, 6, D).rect(27, 24, 4, 6, D);
+  p.px(16, 30, C.cream).px(18, 30, C.cream).px(27, 30, C.cream).px(29, 30, C.cream);
+  p.poly(f === 0 ? [[18, 16], [22, 0], [32, 3], [30, 15]] : [[18, 16], [28, 27], [34, 24], [30, 14]], M);
+  p.poly(f === 0 ? [[20, 15], [23, 3], [30, 5], [28, 14]] : [[20, 16], [28, 25], [32, 23], [28, 15]], Wc);
+  return p.outline();
+}
+// A fat cat with a tiny crown (facing right). 30x24
+function fatCat(o = {}) {
+  const p = new Pix(30, 24);
+  const B = o.b || '#df7126', D = o.d || '#a8501b', L = o.l || '#f2a65e', W = '#fff3c4';
+  p.poly([[25, 17], [28, 12], [29, 8], [27, 7], [26, 11], [23, 15]], D);
+  p.ell(14, 16, 11, 7, B).ell(13, 18, 7, 4.5, L);
+  for (const x of [8, 11, 17, 20]) p.rect(x - 1, 9.5 + Math.abs(x - 14) * 0.12, 2, 2, D);
+  p.ell(9, 9.5, 6.5, 5.5, B); p.ell(9, 11.5, 3.6, 2.4, W);
+  p.poly([[3.5, 6], [4, 0.5], [7.5, 4.5]], B).poly([[10.5, 4.5], [14, 0.5], [14.5, 6]], B);
+  p.px(5, 3, C.flowerPink).px(13, 3, C.flowerPink);
+  if (o.shut) { p.rect(5, 8, 2, 1, C.ink).rect(11, 8, 2, 1, C.ink); }
+  else { p.rect(5, 7, 2, 2, o.eye || '#99e550').px(6, 8, C.ink).rect(11, 7, 2, 2, o.eye || '#99e550').px(12, 8, C.ink); }
+  p.px(8, 10, C.flowerPink).px(9, 10, C.flowerPink).px(8, 11, C.ink).px(10, 11, C.ink);
+  p.rect(5, 21, 4, 2, L).rect(17, 21, 4, 2, L);
+  p.outline();
+  // tiny crown, slightly tilted
+  p.map(['y.y.y', 'yyyyy', 'yryyy'], { y: C.gold, r: C.red }, 7, 0);
+  // whiskers drawn after the outline so they stay thin
+  p.px(1, 10, W).px(2, 10, W).px(1, 12, W).px(2, 12, W).px(16, 10, W).px(17, 10, W).px(16, 12, W).px(17, 12, W);
+  return p;
+}
+// The shadow in the forest: grows and sprouts horns with grand words. lv 0..4
+function shadowBeast(lv, eye = '#e43b44') {
+  const p = new Pix(64, 60);
+  const K = '#0b0710', E = eye;
+  const s = 0.55 + lv * 0.12;
+  const cx = 32, base = 58;
+  const bw = 18 * s, bh = 16 * s;
+  p.ell(cx, base - bh, bw, bh, K);
+  p.ell(cx - bw * 0.15, base - bh * 2 - 5 * s, 9 * s, 8 * s, K);
+  p.rect(cx - bw * 0.7, base - 6, 5 * s, 6, K).rect(cx + bw * 0.45, base - 6, 5 * s, 6, K);
+  const hy = base - bh * 2 - 5 * s, hx = cx - bw * 0.15;
+  if (lv >= 1) { p.poly([[hx - 6 * s, hy - 4 * s], [hx - 10 * s, hy - 14 * s], [hx - 3 * s, hy - 6 * s]], K); p.poly([[hx + 6 * s, hy - 4 * s], [hx + 10 * s, hy - 14 * s], [hx + 3 * s, hy - 6 * s]], K); }
+  if (lv >= 2) { p.poly([[hx - 8 * s, hy - 1 * s], [hx - 17 * s, hy - 9 * s], [hx - 7 * s, hy - 4 * s]], K); p.poly([[hx + 8 * s, hy - 1 * s], [hx + 17 * s, hy - 9 * s], [hx + 7 * s, hy - 4 * s]], K); }
+  if (lv >= 3) for (let k = 0; k < 5; k++) { const x = cx - bw * 0.3 + k * bw * 0.28; const y = base - bh * 2 + Math.abs(k - 2) * 3 * s; p.poly([[x - 3 * s, y + 3], [x, y - 7 * s], [x + 3 * s, y + 3]], K); }
+  if (lv >= 4) { p.poly([[hx - 2 * s, hy - 6 * s], [hx, hy - 20 * s], [hx + 2 * s, hy - 6 * s]], K); p.poly([[cx + bw * 0.9, base - bh * 1.2], [cx + bw * 1.5, base - bh * 2.2], [cx + bw * 1.0, base - bh * 0.6]], K); }
+  const ey = Math.round(hy - 1 * s), ew = Math.max(1, Math.round(2 * s));
+  p.rect(Math.round(hx - 4 * s), ey, ew, Math.max(1, Math.round(s)), E).rect(Math.round(hx + 2 * s), ey, ew, Math.max(1, Math.round(s)), E);
+  return p;
+}
+function catShadow() { const p = fatCat({ shut: false }); p.recolor((v) => (v === '#99e550' ? '#99e550' : v === C.gold || v === C.red ? C.gold : '#0b0710')); return p; }
+
+// ---------------------------------------------------------------- town (game/src/art/sprites.ts)
+function house(p, wall, wallDark, roof, roofDark, top = 4) {
+  p.rect(3, top + 8, 18, 11, wall); p.rect(3, top + 17, 18, 2, wallDark);
+  p.poly([[1, top + 9], [12, top - 1], [23, top + 9]], roof); p.rect(1, top + 8, 22, 2, roofDark);
+  for (let i = 0; i < 4; i++) p.line(12 - 2 - i * 2, top + 3 + i, 12 + 2 + i * 2, top + 3 + i, i % 2 ? roofDark : roof);
+}
+function guild() {
+  const p = new Pix(24, 24);
+  p.rect(2, 12, 20, 10, C.stone).rect(2, 20, 20, 2, C.stoneDark);
+  for (let y = 13; y < 20; y += 3) for (let x = 3 + ((y / 3) % 2) * 2; x < 21; x += 4) p.px(x, y, C.stoneDark);
+  p.poly([[0, 13], [12, 2], [24, 13]], C.roofBlue); p.rect(0, 12, 24, 2, C.roofBlueDark);
+  for (let i = 0; i < 4; i++) p.line(10 - i * 2, 6 + i, 14 + i * 2, 6 + i, i % 2 ? C.roofBlueDark : C.roofBlue);
+  p.rect(9, 15, 6, 7, C.woodDark).rect(11, 15, 2, 7, C.wood).px(10, 18, C.gold).px(13, 18, C.gold);
+  p.rect(4, 15, 3, 3, C.glass).rect(17, 15, 3, 3, C.glass);
+  p.rect(12, 0, 1, 4, C.woodDark).rect(13, 0, 4, 3, C.red).px(14, 1, C.gold);
+  return p.outline();
+}
+function tavern() {
+  const p = new Pix(24, 24);
+  p.rect(16, 1, 3, 7, C.stoneDark).rect(16, 1, 3, 1, C.stone);
+  house(p, C.woodLight, C.wood, C.roofOrange, C.roofOrangeDark);
+  for (let y = 13; y < 21; y += 2) p.line(3, y, 20, y, C.wood);
+  p.rect(13, 15, 5, 7, C.woodDark).px(16, 18, C.gold); p.rect(5, 14, 4, 4, C.glow).px(6, 15, C.yellow);
+  p.rect(2, 9, 1, 2, C.woodDark).rect(0, 11, 5, 4, C.cream).rect(1, 12, 2, 2, C.gold).px(3, 12, C.gold);
+  return p.outline();
+}
+function smithy() {
+  const p = new Pix(24, 24);
+  p.rect(3, 1, 4, 9, C.stoneDark).rect(3, 1, 4, 1, C.stone);
+  house(p, '#7b7f8c', '#5a5d68', C.roofBlueDark, '#2b2b52', 5);
+  p.rect(5, 15, 7, 6, C.ink).rect(6, 16, 5, 5, C.roofOrange).rect(7, 18, 3, 3, C.yellow);
+  p.rect(14, 18, 7, 2, '#3b3b46').rect(16, 20, 3, 2, '#3b3b46').rect(13, 18, 2, 1, '#3b3b46'); p.px(15, 17, C.white);
+  return p.outline();
+}
+function barracks() {
+  const p = new Pix(24, 24);
+  house(p, C.stone, C.stoneDark, C.roofRed, C.roofRedDark, 5);
+  p.rect(9, 16, 6, 7, C.woodDark).rect(11, 16, 2, 7, C.wood);
+  p.ell(5.5, 18, 2, 2.5, C.roofBlue).px(5, 17, C.gold); p.ell(18.5, 18, 2, 2.5, C.roofRed).px(18, 17, C.gold);
+  p.line(21, 4, 21, 21, C.woodDark).px(21, 3, C.stoneLight).px(20, 4, C.stoneLight).px(22, 4, C.stoneLight);
+  return p.outline();
+}
+function tree(dark = false) {
+  const p = new Pix(14, 18); p.rect(6, 12, 2, 5, C.woodDark);
+  if (dark) p.ell(7, 7, 6, 6, '#1f3a1c').ell(6, 6, 4.5, 4.5, '#2a4f24').ell(5, 4.5, 2, 2, '#365f2c');
+  else p.ell(7, 7, 6, 6, '#3f7a2a').ell(6, 6, 4.5, 4.5, '#4b8b3b').ell(5, 4.5, 2, 2, '#6abe30');
+  return p.outline(dark ? '#0b0710' : C.ink);
+}
+function pine(dark = true) {
+  const p = new Pix(16, 26); const a = dark ? '#1a3020' : '#2f5a26', b = dark ? '#24402a' : '#3f7a2a';
+  p.rect(7, 21, 2, 5, '#3a2420');
+  for (let k = 0; k < 4; k++) p.poly([[8, k * 5], [1 + k * 0.5, 8 + k * 5], [15 - k * 0.5, 8 + k * 5]], k % 2 ? a : b);
+  return p.outline('#0b0710');
+}
+function bush() { const p = new Pix(10, 8); p.ell(5, 4.5, 4, 3.5, '#4b8b3b').ell(4, 3.5, 2, 1.6, '#6abe30').px(6, 3, C.flowerPink); return p.outline(); }
+
+// ---------------------------------------------------------------- props and icons
+function ball(o = {}) {
+  const a = o.a || '#6b3fa0', b = o.b || '#9b5fe0', c = o.c || '#d8b8ff';
+  const p = new Pix(18, 18);
+  p.ell(9, 7.5, 6.5, 6.5, a).ell(8.5, 7, 5, 5, b).ell(7, 5, 2, 1.6, c).px(6, 4, C.white);
+  if (o.eye !== false) p.ell(10, 9, 1.8, 1.8, o.eyeC || C.yellow).px(10, 9, C.ink);
+  p.rect(4, 13, 10, 2, C.goldDark).rect(3, 15, 12, 2, C.gold);
+  return p.outline();
+}
+function coin() { return new Pix(8, 8).map(['.yyyy.', 'yYYYYy', 'yYddYy', 'yYddYy', 'yYYYYy', '.yyyy.'], { y: C.goldDark, Y: C.gold, d: C.yellow }, 1, 1).outline(); }
+function star(on = true) { return new Pix(7, 7).map(['..y..', '.yyy.', 'yyyyy', '.yyy.', '.y.y.'], { y: on ? C.gold : '#5a4a6a' }, 1, 1).outline(); }
+function heart() { return new Pix(7, 6).map(['HH.HH', 'HHHHH', '.HHH.', '..H..'], { H: C.red }, 1, 1).outline(); }
+function skull() { return new Pix(7, 7).map(['.www.', 'wwwww', 'w.w.w', 'wwwww', '.w.w.'], { w: C.cream }, 1, 1).outline(); }
+function trophy() { return new Pix(9, 8).map(['y.yyy.y', 'yyyyyyy', '.yyyyy.', '..yyy..', '...y...', '..ddd..'], { y: C.gold, d: C.woodDark }, 1, 1).outline(); }
+function bigTrophy() {
+  return new Pix(16, 17).map([
+    'yyyyyyyyyyyy', 'yYYYYYYYYYYy', 'yYwYYYYYYYdy', '.yYwYYYYYdy.', 'y.yYYYYYYd.y', 'y.yYYYYYYd.y', '.yyYYYYYdyy.', '...yYYYdy...',
+    '....yYdy....', '.....yy.....', '.....yy.....', '....yyyy....', '...bbbbbb...', '...bBBBBb...', '..bbbbbbbb..',
+  ], { y: C.goldDark, Y: C.gold, w: C.white, d: '#d9a03a', b: C.woodDark, B: C.wood }, 2, 1).outline();
+}
+function jesterHat() {
+  return new Pix(16, 12).map([
+    'r............b', 'rr..........bb', '.rr...gg...bb.', '..rr.gggg.bb..', '..rrrggggbbb..', '...rrrggbbb...', '..yyyyyyyyyy..', '..y.y.y.y.y.y.',
+  ], { r: C.red, b: C.roofBlue, g: C.gold, y: C.yellow }, 1, 1).outline();
+}
+function lock(c = C.gold) {
+  return new Pix(9, 11).map(['.sss.', 's...s', 's...s', 'ccccc', 'ccdcc', 'ccdcc', 'ccccc'], { s: '#9badb7', c, d: C.ink }, 2, 1).outline();
+}
+function fly(f) {
+  const p = new Pix(7, 6);
+  p.rect(2, 3, 3, 2, '#2b1d2e');
+  if (f) p.px(1, 1, '#cbdbfc').px(2, 2, '#cbdbfc').px(5, 1, '#cbdbfc').px(4, 2, '#cbdbfc');
+  else p.px(1, 3, '#cbdbfc').px(0, 3, '#cbdbfc').px(5, 3, '#cbdbfc').px(6, 3, '#cbdbfc');
+  p.px(4, 3, '#e43b44');
+  return p;
+}
+function token() {
+  const p = new Pix(14, 14);
+  p.ell(7, 7, 6.5, 6.5, C.goldDark).ell(7, 7, 5.5, 5.5, C.gold).ell(6, 6, 3, 3, '#f7d77a');
+  p.map(['.yy.', 'y..y', '...y', '..y.', '....', '..y.'], { y: C.woodDark }, 5, 4);
+  return p.outline();
+}
+function dummy(withHead = true) {
+  const p = new Pix(18, 30);
+  p.rect(8, 10, 2, 19, C.woodDark).rect(3, 13, 12, 2, C.wood).rect(6, 26, 6, 3, C.woodDark);
+  p.ell(9, 18, 5, 6, '#d9a066').ell(8, 17, 3.5, 4.5, '#e8bb7e');
+  p.line(5, 15, 13, 15, '#b97d4b').line(5, 21, 13, 21, '#b97d4b');
+  p.px(3, 12, '#e8bb7e').px(15, 12, '#e8bb7e').px(2, 14, '#e8bb7e').px(16, 14, '#e8bb7e');
+  if (withHead) p.blit(dummyHead(), 4, 1);
+  return p.outline();
+}
+function dummyHead() {
+  const p = new Pix(10, 10);
+  p.ell(5, 5, 4.5, 4.5, '#d9a066').ell(4.5, 4.5, 3, 3, '#e8bb7e');
+  p.px(3, 4, C.ink).px(4, 5, C.ink).px(4, 4, null).px(2, 3, C.ink).px(4, 3, C.ink).px(2, 5, C.ink);
+  p.px(6, 3, C.ink).px(8, 3, C.ink).px(7, 4, C.ink).px(6, 5, C.ink).px(8, 5, C.ink);
+  p.rect(3, 7, 4, 1, '#b97d4b').px(4, 0, '#e8bb7e').px(6, 0, '#e8bb7e');
+  return p;
+}
+// Class emblems on a round badge, 15x15
+const EMBLEM = {
+  warrior: { c: '#c94f4f', rows: ['......w', '.....wW', '....wW.', '.g.wW..', '..gW...', '..hg...', '.h.....'], pal: { w: '#ffffff', W: '#cbdbfc', g: C.gold, h: C.wood } },
+  mage: { c: '#4f6fc9', rows: ['....mm.', '...mMMm', '...mMMm', '....mm.', '...W...', '..W....', '.W.....'], pal: { m: '#5fcde4', M: '#d8f6ff', W: C.woodLight } },
+  ranger: { c: '#4f9c5a', rows: ['.bb....', 'b..b...', 'b...b..', 'awwwwwA', 'b...b..', 'b..b...', '.bb....'], pal: { b: C.woodLight, w: '#cbdbfc', a: '#ffffff', A: '#9badb7' } },
+  cleric: { c: '#e8c94f', rows: ['...y...', '..yYy..', '.yyYyy.', 'yYYYYYy', '.yyYyy.', '..yYy..', '...y...'], pal: { y: C.gold, Y: C.cream } },
+};
+function emblem(cls, o = {}) {
+  const e = EMBLEM[cls]; const p = new Pix(17, 17);
+  const ring = o.ring || e.c;
+  p.ell(8.5, 8.5, 7.8, 7.8, shade(ring, 0.6)).ell(8.5, 8.5, 7, 7, ring).ell(8.5, 8.5, 5.8, 5.8, o.bg || '#2a1f3d');
+  p.map(e.rows, e.pal, 5, 5);
+  return p.outline();
+}
+// generic swatch helpers
+const SPR = {};
+function spr(key, make) { if (!SPR[key]) SPR[key] = make().canvas(); return SPR[key]; }
+
+// ---------------------------------------------------------------- deck emblems (from the pitch deck)
+function reelEmblem(f) {
+  const p = new Pix(38, 33);
+  p.rect(14, 23, 24, 8, '#3a2a4a');
+  for (let k = -1; k < 7; k++) { const x = 14 + f + k * 4; p.rect(x, 25, 3, 4, '#5fcde4').px(x, 25, '#bdf3fb'); p.px(x + 1, 23, C.cream).px(x + 1, 30, C.cream); }
+  const cx = 15.5, cy = 14.5, R = 13.5;
+  p.ell(cx, cy, R, R, '#697882').ell(cx, cy, R - 1.3, R - 1.3, '#9badb7').ell(cx - 0.5, cy - 0.5, R - 3.2, R - 3.2, '#b3c3cc');
+  for (let a = 195; a <= 265; a += 5) { const r = (a * Math.PI) / 180; p.px(cx + Math.cos(r) * (R - 2.2), cy + Math.sin(r) * (R - 2.2), '#eef4ff'); }
+  for (let k = 0; k < 5; k++) { const a = f * (Math.PI * 2 / 20) + k * (Math.PI * 2 / 5) - Math.PI / 2; p.ell(cx + Math.cos(a) * 7.4, cy + Math.sin(a) * 7.4, 2.8, 2.8, null); }
+  p.ell(cx, cy, 2.7, 2.7, '#5fcde4').px(15, 14, C.ink).px(14, 13, '#bdf3fb');
+  return p.outline();
+}
+function heistEmblem(f) {
+  const p = new Pix(36, 35);
+  const B = '#b0764e', BD = '#8f563b', BL = '#d9a066';
+  p.ell(18, 25, 11.5, 8.8, BD); p.ell(17.5, 24.5, 10.5, 8, B); p.ell(13.5, 21.5, 4, 3, BL);
+  p.poly([[12, 18], [12.5, 12], [16, 15], [18, 11], [20, 15], [23.5, 12], [24, 18]], B);
+  p.px(13, 13, BL).px(18, 12, BL);
+  p.rect(12, 16, 12, 2, C.gold).rect(12, 17, 12, 1, C.goldDark);
+  p.ell(18, 25.5, 3.6, 3.6, C.goldDark).ell(18, 25.5, 2.7, 2.7, C.gold).px(17, 24, C.yellow).px(18, 24, C.yellow).px(17, 25, C.yellow);
+  for (const [x, y] of [[5, 32], [9, 33], [27, 33], [31, 31], [3, 29]]) p.ell(x, y, 2.3, 1.5, C.goldDark).ell(x - 0.3, y - 0.3, 1.6, 0.9, C.gold);
+  p.poly([[30, 22], [32.5, 25], [30, 29], [27.5, 25]], '#5fcde4').px(29, 24, C.white).px(30, 24, '#bdf3fb');
+  const R = '#e43b44', RD = '#9a2430', RL = '#ff8a8f', E = '#160f1f';
+  p.line(6, 4, 2, 1, RD).line(6, 5, 1, 5, R).line(1, 5, 0, 7, R);
+  p.line(29, 4, 33, 1, RD).line(29, 5, 34, 5, R).line(34, 5, 35, 7, R);
+  p.map(['...LLLLLL......LLLLLL...', '.RRRRRRRRRR..RRRRRRRRRR.', 'RRRRRRRRRRRRRRRRRRRRRRRR', 'RRR.....RRRRRRRR.....RRR', 'RRR.....RRRRRRRR.....RRR', 'RRRR...RRRR..RRRR...RRRR', '.DDDDDDDDD....DDDDDDDDD.', '...DDDDD........DDDDD...'], { R, D: RD, L: RL }, 6, 1);
+  p.rect(9, 4, 5, 2, E).rect(10, 6, 3, 1, E).rect(22, 4, 5, 2, E).rect(23, 6, 3, 1, E);
+  p.px(10, 4, '#fff3c4').px(23, 4, '#fff3c4');
+  p.outline();
+  const sp = [[4, 28], [30, 21], [26, 31], [16, 22]][f % 4];
+  p.px(sp[0], sp[1], C.white).px(sp[0] - 1, sp[1], C.yellow).px(sp[0] + 1, sp[1], C.yellow).px(sp[0], sp[1] - 1, C.yellow).px(sp[0], sp[1] + 1, C.yellow);
+  return p;
+}
+
+// ---------------------------------------------------------------- night sky (dithered, pixel stars)
+const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+function makeSky(cv, w, h) {
+  const ctx = cv.getContext('2d'); cv.width = w; cv.height = h;
+  const img = ctx.createImageData(w, h), d = img.data;
+  const c0 = [0x1b, 0x14, 0x24], c1 = [0x24, 0x1a, 0x33], c2 = [0x2c, 0x20, 0x40];
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const t1 = Math.max(0, Math.min(1, (y - h * 0.42) / (h * 0.33))), t2 = Math.max(0, Math.min(1, (y - h * 0.78) / (h * 0.22)));
+    const b = BAYER[(y % 4) * 4 + (x % 4)] / 16;
+    const c = b < t2 ? c2 : b < t1 ? c1 : c0; const i = (y * w + x) * 4;
+    d[i] = c[0]; d[i + 1] = c[1]; d[i + 2] = c[2]; d[i + 3] = 255;
+  }
+  const base = img;
+  const rnd = seeded(7);
+  const stars = Array.from({ length: Math.round(w * h / 2000) }, () => ({ x: Math.floor(rnd() * w), y: Math.floor(rnd() * h * 0.85), b: rnd(), big: rnd() < 0.12 }));
+  return (t) => {
+    ctx.putImageData(base, 0, 0);
+    for (const s of stars) {
+      const tw = 0.5 + 0.5 * Math.sin(t / 700 + s.b * 40);
+      const a = s.big ? 0.55 + 0.45 * tw : 0.18 + 0.32 * s.b * (0.6 + 0.4 * tw);
+      ctx.fillStyle = `rgba(255,243,196,${a.toFixed(2)})`; ctx.fillRect(s.x, s.y, 1, 1);
+      if (s.big && tw > 0.6) { ctx.fillStyle = `rgba(255,243,196,${(a * 0.45).toFixed(2)})`; ctx.fillRect(s.x - 1, s.y, 1, 1); ctx.fillRect(s.x + 1, s.y, 1, 1); ctx.fillRect(s.x, s.y - 1, 1, 1); ctx.fillRect(s.x, s.y + 1, 1, 1); }
+    }
+  };
+}
+// Render every <i class="pt" data-s="6">TEXT</i> as the 3x5 pixel font, in its CSS colour.
+function mountPixelText(root = document) {
+  for (const el of root.querySelectorAll('i.pt')) {
+    if (el.dataset.done) continue;
+    const s = +el.dataset.s || 6; const txt = el.textContent.trim();
+    const color = el.dataset.c || toHex(getComputedStyle(el).color);
+    const cv = ptPix(txt, color, { two: s >= 9 && !('ns' in el.dataset), shadow: !('ns' in el.dataset), center: 'center' in el.dataset }).canvas();
+    cv.style.width = cv.width * s + 'px'; cv.style.height = cv.height * s + 'px';
+    el.textContent = ''; el.setAttribute('aria-label', txt.replace(/\|/g, ' ')); el.setAttribute('role', 'img'); el.appendChild(cv);
+    el.dataset.done = '1';
+  }
+}
+
+
+// ---------------------------------------------------------------- emblems for the six moments
+function wishArt(f) { // a shooting star with a gold trail
+  const p = new Pix(30, 26);
+  const trail = [[2, 22], [5, 20], [8, 18], [11, 16], [14, 14]];
+  trail.forEach(([x, y], i) => { const c = i < 2 ? '#5fcde4' : i < 4 ? '#b58cf0' : C.gold; p.rect(x, y, 3, 2, c); if ((i + f) % 2 === 0) p.px(x + 1, y - 2, C.white); });
+  p.map(['....y....', '...yyy...', '...yYy...', 'yyyyYyyyy', '.yyYYYyy.', '..yyYyy..', '..yy.yy..', '.yy...yy.', '.y.....y.'], { y: C.gold, Y: C.yellow }, 15, 3);
+  p.outline();
+  const sp = [[27, 2], [13, 4], [26, 15], [6, 10]][f];
+  p.px(sp[0], sp[1], C.white).px(sp[0] - 1, sp[1], C.yellow).px(sp[0] + 1, sp[1], C.yellow).px(sp[0], sp[1] - 1, C.yellow).px(sp[0], sp[1] + 1, C.yellow);
+  return p;
+}
+function cardsArt(f) { // two fanned cards and a score on fire
+  const p = new Pix(30, 28);
+  p.poly([[3, 10], [13, 7], [17, 24], [7, 27]], '#e8e0d0'); p.poly([[4, 11], [12, 9], [16, 23], [8, 25]], C.white);
+  p.rect(7, 13, 2, 2, C.red).rect(10, 18, 2, 2, C.red);
+  p.rect(13, 8, 11, 17, '#e8e0d0').rect(14, 9, 9, 15, C.white);
+  p.map(['.r.r.', 'rrrrr', 'rrrrr', '.rrr.', '..r..'], { r: C.red }, 16, 13);
+  const fl = [['..r..r..', '.rory.r.', 'royyoor.', 'ryyyyyor'], ['.r..r...', '.ror.or.', 'roooyor.', 'ryyyyyor'], ['...r..r.', '.r.royr.', 'royyoor.', 'ryyyyyor'], ['.r...r..', '.oryr.o.', 'royoyor.', 'ryyyyyor']][f];
+  p.map(fl, { r: C.red, o: '#df7126', y: C.yellow }, 14, 2);
+  p.rect(14, 6, 9, 1, '#df7126');
+  return p.outline();
+}
+function evolveArt(f) { // a white silhouette flashing between two shapes
+  const p = new Pix(28, 28);
+  const W = f % 2 ? C.white : '#cbdbfc';
+  if (f < 2) { p.ell(14, 19, 7, 6, W).ell(14, 12, 5, 4.5, W).poly([[10, 10], [9, 5], [12, 9]], W).poly([[18, 10], [19, 5], [16, 9]], W); }
+  else { p.ell(14, 18, 10, 8, W).ell(14, 9, 6, 5.5, W).poly([[9, 7], [5, 0], [11, 5]], W).poly([[19, 7], [23, 0], [17, 5]], W).poly([[4, 16], [0, 10], [6, 13]], W).poly([[24, 16], [28, 10], [22, 13]], W); }
+  p.outline('#5fcde4');
+  const sp = [[3, 4], [24, 22], [4, 24], [23, 3]];
+  for (let k = 0; k < 2; k++) { const s = sp[(f + k * 2) % 4]; p.px(s[0], s[1], C.white).px(s[0] - 1, s[1], '#5fcde4').px(s[0] + 1, s[1], '#5fcde4').px(s[0], s[1] - 1, '#5fcde4').px(s[0], s[1] + 1, '#5fcde4'); }
+  return p;
+}
+function relicArt(f) { // an amulet that flashes every time it fires
+  const p = new Pix(26, 28);
+  p.line(6, 1, 13, 8, C.goldDark).line(20, 1, 13, 8, C.goldDark);
+  p.ell(13, 15, 8, 8, C.goldDark).ell(13, 15, 7, 7, C.gold).ell(13, 15, 5, 5, '#6b3fa0').ell(12.5, 14.5, 3.8, 3.8, f === 0 ? '#e8d8ff' : '#9b5fe0').px(11, 13, C.white);
+  p.rect(10, 22, 7, 2, C.goldDark).rect(11, 24, 5, 2, C.gold);
+  p.outline();
+  if (f === 0) for (const [x, y] of [[1, 15], [25, 15], [13, 0], [3, 6], [23, 6], [3, 24], [23, 24]]) p.px(x, y, C.yellow);
+  return p;
+}
+function chestArt(f) { // an open chest with one, three or five beams
+  const p = new Pix(32, 30);
+  const beams = [1, 3, 5, 3][f]; const B = '#fbf236', BL = '#fff3c4';
+  const xs = beams === 1 ? [15] : beams === 3 ? [9, 15, 21] : [5, 10, 15, 20, 25];
+  for (const x of xs) { const lean = (x - 15) * 0.35; p.poly([[x - 1 + lean * 2, 0], [x + 2 + lean * 2, 0], [x + 2, 15], [x - 1, 15]], (x === 15 ? BL : B)); }
+  p.rect(4, 16, 24, 12, C.wood).rect(4, 16, 24, 2, C.woodLight).rect(4, 26, 24, 2, C.woodDark);
+  p.rect(4, 20, 24, 2, C.goldDark).rect(14, 18, 4, 6, C.gold).px(15, 21, C.ink).px(16, 21, C.ink);
+  p.poly([[3, 15], [6, 9], [26, 9], [29, 15]], C.woodDark).rect(5, 13, 22, 2, '#3a2420');
+  for (const [x, y] of [[6, 14], [12, 13], [19, 14], [24, 13]]) p.px(x, y, C.gold);
+  return p.outline();
+}
+function boonArt(f) { // a door that already tells you which god is waiting
+  const p = new Pix(28, 30);
+  p.rect(5, 6, 18, 23, '#4a3a5c').poly([[5, 7], [14, 0], [23, 7]], '#4a3a5c');
+  p.rect(8, 9, 12, 20, '#120c1a').poly([[8, 9], [14, 4], [20, 9]], '#120c1a');
+  const g = f % 2 ? C.green : '#bdf28a';
+  p.map(['....yy', '...yy.', '..yyyy', '....y.', '...y..', '..y...'], { y: C.yellow }, 10, 11);
+  for (let k = 0; k < 5; k++) { p.px(3, 26 - k * 4, g).px(2, 24 - k * 4, g); p.px(24, 26 - k * 4, g).px(25, 24 - k * 4, g); }
+  p.outline();
+  if (f === 1 || f === 3) p.px(14, 2, C.white);
+  return p;
+}
+// ---------------------------------------------------------------- icons for the eight beats
+function bWish() { return new Pix(12, 12).map(['....y.....', '...yYy....', 'yyyYYYyyy.', '.yYYYYYy..', '..yYYYy...', '.yy...yy..', '.y.....y..'], { y: C.gold, Y: C.yellow }, 1, 2).outline(); }
+function bTell(f) { const p = new Pix(12, 12).map(['..wwww..', '..wwww..', '..wwww..', '...ww...', '...ww...', '........', '...ww...', '...ww...'], { w: f % 2 ? C.white : C.yellow }, 2, 2).outline(); if (f % 2) p.px(0, 0, C.yellow).px(11, 0, C.yellow).px(0, 11, C.yellow).px(11, 11, C.yellow); return p; }
+function bWind(f) {
+  const p = new Pix(16, 21);
+  p.rect(1, 0, 14, 2, C.goldDark).rect(1, 0, 14, 1, C.gold).rect(1, 19, 14, 2, C.goldDark).rect(1, 19, 14, 1, C.gold);
+  p.rect(2, 2, 1, 17, C.wood).rect(13, 2, 1, 17, C.wood);
+  p.poly([[3, 2], [13, 2], [8.6, 10.5], [7.4, 10.5]], '#cbdbfc'); p.poly([[7.4, 10.5], [8.6, 10.5], [13, 19], [3, 19]], '#cbdbfc');
+  const top = 5 + f, bot = 16 - f;
+  for (let y = top; y < 10; y++) for (let x = 3; x < 13; x++) if (p.get(x, y) === '#cbdbfc') p.px(x, y, C.dirt);
+  for (let y = bot; y < 19; y++) for (let x = 3; x < 13; x++) if (p.get(x, y) === '#cbdbfc') p.px(x, y, C.dirt);
+  for (let y = 10; y < bot; y += 1) if ((y + f) % 2 === 0) p.px(7, y, C.dirt);
+  return p.outline();
+}
+function bEye(f) { const p = new Pix(14, 10); p.ell(7, 5, 6, f === 3 ? 1 : 3.5, C.white); if (f !== 3) p.ell(7, 5, 2.5, 2.5, '#5fcde4').rect(6, 4, 2, 2, C.ink).px(6, 4, C.white); return p.outline(); }
+function bQuill() { return new Pix(12, 12).map(['.......ww', '......wWw', '.....wWw.', '....wWw..', '...wWw...', '..wWw....', '..ww.....', '.k.......', 'k........'], { w: C.white, W: '#cbdbfc', k: C.gold }, 1, 1).outline(); }
+function bSword() { return new Pix(12, 12).map(['........w', '.......wW', '......wW.', '.....wW..', '.g..wW...', '..gwW....', '...g.....', '..h.g....', '.h.......'], { w: C.white, W: '#cbdbfc', g: C.gold, h: C.wood }, 1, 1).outline(); }
+function bFlash(f) { const p = new Pix(14, 14); p.ell(7, 7, 4, 4, f % 2 ? C.yellow : C.goldDark).ell(7, 7, 2.5, 2.5, f % 2 ? C.white : C.gold); if (f % 2) for (const [x, y] of [[7, 0], [7, 13], [0, 7], [13, 7], [2, 2], [11, 2], [2, 11], [11, 11]]) p.px(x, y, C.yellow); return p.outline(); }
+function bTopFloor() {
+  const p = new Pix(14, 15);
+  p.map(['y.y.y', 'yyyyy', 'yryyy'], { y: C.gold, r: C.red }, 4, 1);
+  p.map(['.....yy', '....yYy', '..yyYy.', 'yyYYy..', '.yyy...'], { y: '#f2d45c', Y: '#fffae0' }, 3, 8);
+  return p.outline();
+}
+
+const ART = {
+  heist: { n: 4, ms: 320, f: heistEmblem }, reel: { n: 4, ms: 130, f: reelEmblem },
+  wish: { n: 4, ms: 260, f: wishArt }, cards: { n: 4, ms: 180, f: cardsArt }, evolve: { n: 4, ms: 220, f: evolveArt },
+  relic: { n: 4, ms: 300, f: relicArt }, chest: { n: 4, ms: 500, f: chestArt }, boon: { n: 4, ms: 400, f: boonArt },
+  b_wish: { n: 1, f: bWish }, b_tell: { n: 2, ms: 400, f: bTell }, b_wind: { n: 4, ms: 380, f: bWind }, b_eye: { n: 4, ms: 500, f: bEye },
+  b_quill: { n: 1, f: bQuill }, b_sword: { n: 1, f: bSword }, b_flash: { n: 2, ms: 450, f: bFlash }, b_topfloor: { n: 1, f: bTopFloor },
+};
+const cache = {};
+const frames = (name) => cache[name] || (cache[name] = Array.from({ length: ART[name].n }, (_, i) => ART[name].f(i).canvas()));
+const arts = [...document.querySelectorAll('canvas.art')];
+for (const cv of arts) {
+  const fr = frames(cv.dataset.art); const s = +cv.dataset.scale || 4;
+  cv.width = fr[0].width; cv.height = fr[0].height; cv.style.width = fr[0].width * s + 'px'; cv.style.height = fr[0].height * s + 'px';
+  cv.getContext('2d').drawImage(fr[0], 0, 0); cv._f = 0;
+  cv.setAttribute('aria-hidden', 'true');
+}
+mountPixelText();
+
+const sky = document.getElementById('sky');
+let drawSky = null;
+function sizeSky() { drawSky = makeSky(sky, Math.ceil(innerWidth / 3), Math.ceil(innerHeight / 3)); drawSky(performance.now()); }
+sizeSky(); addEventListener('resize', sizeSky);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// only animate what is on screen
+const visible = new Set();
+const io = new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target))));
+arts.forEach((cv) => { if (ART[cv.dataset.art].n > 1) io.observe(cv); });
+function tick() {
+  const now = performance.now();
+  if (!reduce) {
+    drawSky(now);
+    for (const cv of visible) {
+      const a = ART[cv.dataset.art]; const f = Math.floor(now / a.ms) % a.n;
+      if (f !== cv._f) { const ctx = cv.getContext('2d'); ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(frames(cv.dataset.art)[f], 0, 0); cv._f = f; }
+    }
+  }
+}
+setInterval(tick, 60);
+})();
+</script>
+</body>
+</html>
